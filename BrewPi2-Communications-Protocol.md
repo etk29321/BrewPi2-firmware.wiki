@@ -26,3 +26,32 @@ Reply:
 
 ### i -Get IP and MAC addresses
 
+### c - Connections
+
+With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.
+
+* outdev=<output GPIO device name>
+* mode=<connection type>
+* inpid=<PID> (PID mode only)
+* state=<PID State> (PID mode only)
+* indev=<input GPIO device name> (DevMode mode only)
+* expression=<boolean expression> (Custom mode only)
+
+**PID Mode**
+
+In PID mode, the connection is a 1:1 connection between a PID output (either heating or cooling side) to a GPIO.  The state option takes the value of either 1 (COOLING) or 2 (HEATING).  This comes from the PIDState enum.
+
+
+**DevMode Mode**
+
+In DevMode, the connection is a 1:1 connection between a GPIO port (maybe an input or output) and a GPIO output.  Note that because there is a 2 second delay between output updates in the firmware event loop due to how long the OneWire sensors take to read, it may take a few seconds between one GPIO output going high and a linked GPIO output going high.
+
+**Custom Mode**
+
+In Custom mode the user supplies an expression to be evaluated.  The result of that expression is used to determine whether or not to set the output high or low.  This is the most powerful mode and was required to support turning on a glycol pump if any fermenter called for cooling.  Common boolean operators are supported - and (&), or (|), not (!), xor (^).  PID names are prepended with a square bracket '[' followed by a capital C or H to denote Cooling or Heating and the PID name.  GPIO devices are prepended with a curly brace '{' followed by the device name.
+
+e.g.
+
+    [CFermenter1 | [CFermenter2
+
+The above expression will evaluate to true if the PID Fermenter1 or the PID Fermenter2 call for cooling.
