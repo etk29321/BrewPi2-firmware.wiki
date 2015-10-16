@@ -28,18 +28,24 @@ Reply:
 
 ### c - Connections
 
-With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.
+With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.  Connections are unique to the output device.
 
-* outdev=<output GPIO device name>
-* mode=<connection type>
-* inpid=<PID> (PID mode only)
-* state=<PID State> (PID mode only)
-* indev=<input GPIO device name> (DevMode mode only)
-* expression=<boolean expression> (Custom mode only)
+* OutputDevice=output GPIO device name
+* mode=connection type (ConnMode enum)
+* PID=PID name (PID modes only)
+* InputDevice=input GPIO device name (DevMode mode only)
+* Expression=boolean expression (Custom mode only)
 
-**PID Mode**
+    enum ConnMode {
+	PIDCooling=0,
+	PIDHeating=1,
+	DevMode=2,
+	Custom=3,
+    };
 
-In PID mode, the connection is a 1:1 connection between a PID output (either heating or cooling side) to a GPIO.  The state option takes the value of either 1 (COOLING) or 2 (HEATING).  This comes from the PIDState enum.
+**PID Modes**
+
+In PID modes (PIDCooling or PIDHeating), the connection is a 1:1 connection between a PID output (either heating or cooling side) to a GPIO.  
 
 
 **DevMode Mode**
@@ -55,3 +61,13 @@ e.g.
     [CFermenter1 | [CFermenter2
 
 The above expression will evaluate to true if the PID Fermenter1 or the PID Fermenter2 call for cooling.
+
+**Example 'c' Command**
+
+Command:
+
+    c{"OutputDevice":"GlycolPump","mode":3,"Expression":"[CFermenter1 | [CFermenter2"}
+
+Reply:
+
+    {"Connections":[{"OutputDevice":"GlycolPump","mode":3.00,"Expression":"[CFermenter1 | [CFermenter2"},{"OutputDevice":"GlycolFermenter2","mode":0.00,"PID":"Fermenter2"},{"OutputDevice":"GlycolFermenter1","mode":0.00,"PID":"Fermenter1"}]}
