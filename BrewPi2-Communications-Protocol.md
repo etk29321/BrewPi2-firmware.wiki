@@ -39,7 +39,7 @@ Where
 * CMD is one of "Add", "Remove".  Add is used to both add new or update existing.
 * CONNECTION is a connection definition following the below format.
 
-** CONNECTION Format**
+**CONNECTION Format**
 
     {"OutputDevice":DEVICE,"mode":0,PID=PIDNAME}
 
