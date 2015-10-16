@@ -32,7 +32,7 @@ With no payload, 'c' will return all existing connections.  The optional JSON pa
 
 **Format**
 
-c{[CMD:CONNECTION,CMD,CONNECTION,...]}
+    c{[CMD:CONNECTION,CMD,CONNECTION,...]}
 
 Where
 
@@ -40,13 +40,14 @@ Where
 * CONNECTION is a connection definition following the below format.
 
 ** CONNECTION Format**
-{"OutputDevice":DEVICE,"mode":0,PID=PIDNAME}
 
-{"OutputDevice":DEVICE,"mode":1,PID=PIDNAME}
+    {"OutputDevice":DEVICE,"mode":0,PID=PIDNAME}
 
-{"OutputDevice":DEVICE,"mode":2,"InputDevice"=DEVICE}
+    {"OutputDevice":DEVICE,"mode":1,PID=PIDNAME}
 
-{"OutputDevice":DEVICE,"mode":3,"Expression"=EXPRESSION}
+    {"OutputDevice":DEVICE,"mode":2,"InputDevice"=DEVICE}
+
+    {"OutputDevice":DEVICE,"mode":3,"Expression"=EXPRESSION}
 
 * OutputDevice=output GPIO device name
 * mode=connection type (ConnMode enum)
