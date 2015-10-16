@@ -28,7 +28,25 @@ Reply:
 
 ### c - Connections
 
-With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.  Connections are unique to the output device.
+With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.  Connections are unique to the output device.  If the payload contains a connection that exists, the existing connection definition will be removed and the new definition from the payload added.
+
+**Format**
+
+c{[CMD:CONNECTION,CMD,CONNECTION,...]}
+
+Where
+
+* CMD is one of "Add", "Remove".  Add is used to both add new or update existing.
+* CONNECTION is a connection definition following the below format.
+
+** CONNECTION Format**
+{"OutputDevice":DEVICE,"mode":0,PID=PIDNAME}
+
+{"OutputDevice":DEVICE,"mode":1,PID=PIDNAME}
+
+{"OutputDevice":DEVICE,"mode":2,"InputDevice"=DEVICE}
+
+{"OutputDevice":DEVICE,"mode":3,"Expression"=EXPRESSION}
 
 * OutputDevice=output GPIO device name
 * mode=connection type (ConnMode enum)
@@ -66,7 +84,7 @@ The above expression will evaluate to true if the PID Fermenter1 or the PID Ferm
 
 Command:
 
-    c{"OutputDevice":"GlycolPump","mode":3,"Expression":"[CFermenter1 | [CFermenter2"}
+    c{["Add":{"OutputDevice":"GlycolPump","mode":3,"Expression":"[CFermenter1 | [CFermenter2"}]}
 
 Reply:
 
