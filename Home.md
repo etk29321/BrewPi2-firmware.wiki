@@ -12,4 +12,4 @@ This code is a fork of the BrewPi firmware running on the Particle Photon platfo
 
 ## Contents
 
-* BrewPi2 Communications Protocol
+* [BrewPi2 Communications Protocol](https://github.com/etk29321/BrewPi2-firmware/wiki/BrewPi2-Communications-Protocol)
