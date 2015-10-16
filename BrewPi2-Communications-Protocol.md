@@ -85,7 +85,7 @@ The above expression will evaluate to true if the PID Fermenter1 or the PID Ferm
 
 Command:
 
-    c{["Add":{"OutputDevice":"GlycolPump","mode":3,"Expression":"[CFermenter1 | [CFermenter2"}]}
+    c{[{"Add":{"OutputDevice":"GlycolPump","mode":3,"Expression":"[CFermenter1 | [CFermenter2"}}]}
 
 Reply:
 
