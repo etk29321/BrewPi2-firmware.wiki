@@ -11,12 +11,12 @@ To configure wifi support, the BrewPi will need to be plugged in to a computer o
 6. Open up serial terminal to the BrewPi (e.g. screen dev/cu.usbmodem1)
 7. Type 'i'.  This is the get IP info command.  The BrewPi will respond with the device's assigned IP address and MAC address.
 
-    prompt$ telnet 192.168.8.147 8080
-    Trying 192.168.8.147...
-    Connected to 192.168.8.147.
-    Escape character is '^]'.
-    i
-    IP:192.168.8.147 MAC: 6c:b:84:59:9e:b9
+      prompt$ telnet 192.168.8.147 8080
+      Trying 192.168.8.147...
+      Connected to 192.168.8.147.
+      Escape character is '^]'.
+      i
+      IP:192.168.8.147 MAC: 6c:b:84:59:9e:b9
 
 8. In your home router, configure a static DHCP lease for the MAC address returned in step 7.  This is now your static IP for your BrewPi
 9. Reboot your BrewPi to bring it up on its new static IP.
