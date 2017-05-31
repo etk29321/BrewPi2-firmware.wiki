@@ -48,6 +48,7 @@ Where
 * gpioMode - Sets a GPIO mode.  Valid values are INPUT,	OUTPUT,	INPUT_PULLUP, INPUT_PULLDOWN (only valid for GPIO devices)
 
 e.g.
+
     d{"Devices":["Fermenter1":{"Name":"Ferm1", "CorF":"F"},"Ferm1Pump":{"gpioMode":"INPUT"}]}
 
 ### c - Connections
