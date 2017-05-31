@@ -26,6 +26,30 @@ Reply:
 
 ### i -Get IP and MAC addresses
 
+### d - Devices
+
+With no payload, 'd' will preform a device search and return all attached devices.  The optional JSON payload allows changing device attributes.  
+
+**Format**
+
+    d{"Devices":[DEVICENAME:UPDATES,DEVICENAME:UPDATES,...]}
+
+Where
+
+* DEVICENAME is the name of the device you wish to update
+* UPDATES is an array of key-value pairs to update for that device
+
+**UPDATES Format**
+
+    {"SETTING":VALUE,...}
+
+* Name - Device name
+* CorF - Show temperatures in celsius or Fahrenheit (only valid for temperature probes.)
+* gpioMode - Sets a GPIO mode.  Valid values are INPUT,	OUTPUT,	INPUT_PULLUP, INPUT_PULLDOWN (only valid for GPIO devices)
+
+e.g.
+    d{"Devices":["Fermenter1":{"Name":"Ferm1", "CorF":"F"},"Ferm1Pump":{"gpioMode":"INPUT"}]}
+
 ### c - Connections
 
 With no payload, 'c' will return all existing connections.  The optional JSON payload allows add/change/remove of connections.  Connections are unique to the output device.  If the payload contains a connection that exists, the existing connection definition will be removed and the new definition from the payload added.
