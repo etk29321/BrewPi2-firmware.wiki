@@ -43,7 +43,7 @@ Where
 
     {"SETTING":VALUE,...}
 
-* Name - Device name
+* Name - Device name.(_Note that while the running config allows names of any length, device names are truncated at 19 characters when stored to the BrewPi flash._)
 * CorF - Show temperatures in celsius or Fahrenheit (only valid for temperature probes.)
 * gpioMode - Sets a GPIO mode.  Valid values are INPUT,	OUTPUT,	INPUT_PULLUP, INPUT_PULLDOWN (only valid for GPIO devices)
 
