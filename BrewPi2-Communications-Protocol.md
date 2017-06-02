@@ -21,6 +21,8 @@ Reply:
 * l - Current status of all temperature sensors and GPIO ports
 * s - Set PID set point
 * t - Toggle GPIO output 
+* w - Write config to EEPROM
+* r - Read config from EEPROM
 
 ## Command Detail
 
