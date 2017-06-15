@@ -16,7 +16,31 @@ To configure wifi support, the BrewPi will need to be plugged in to a computer o
       Connected to 192.168.8.147.
       Escape character is '^]'.
       i
-      IP:192.168.8.147 MAC: 6c:b:84:59:9e:b9</pre>
+ {"useDHCP":0.00,"ipAddress":"192.168.8.147","netmask":"255.255.255.0","gateway":"192.168.8.1","dnsServer":"192.168.8.1","hostname":"1c0031001247343339383037","enableSyslog":1.00,"syslogServer":"192.168.8.20","syslogPort":514.00}</pre>
 
 8. In your home router, configure a static DHCP lease for the MAC address returned in step 7.  This is now your static IP for your BrewPi
 9. Reboot your BrewPi to bring it up on its new static IP.
+
+
+#mDNS
+
+The firmware supports multicast DNS service discovery (aka Bonjour).  Below are example commands on OS X to discover the IP and port of your BrewPi
+
+$ dns-sd -B  _brewpi._tcp .
+Browsing for _brewpi._tcp
+DATE: ---Thu 15 Jun 2017---
+18:34:11.328  ...STARTING...
+Timestamp     A/R    Flags  if Domain               Service Type         Instance Name
+18:34:11.502  Add        2   4 local.               _brewpi._tcp.        1c0031001247343339383037
+^C
+$ dns-sd -q 1c0031001247343339383037.local
+DATE: ---Thu 15 Jun 2017---
+18:34:15.552  ...STARTING...
+Timestamp     A/R Flags if Name                          Type  Class   Rdata
+18:34:15.553  Add     2  4 1c0031001247343339383037.local.Addr   IN     192.168.8.147
+^C
+$ dns-sd -L 1c0031001247343339383037  _brewpi._tcp .
+Lookup 1c0031001247343339383037._brewpi._tcp.local
+DATE: ---Thu 15 Jun 2017---
+18:34:26.543  ...STARTING...
+18:34:26.544  1c0031001247343339383037._brewpi._tcp.local. can be reached at 1c0031001247343339383037.local.:8080 (interface 4)
