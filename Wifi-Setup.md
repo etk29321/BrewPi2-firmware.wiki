@@ -16,7 +16,9 @@ To configure wifi support, the BrewPi will need to be plugged in to a computer o
       Connected to 192.168.8.147.
       Escape character is '^]'.
       i
- {"useDHCP":0.00,"ipAddress":"192.168.8.147","netmask":"255.255.255.0","gateway":"192.168.8.1","dnsServer":"192.168.8.1","hostname":"1c0031001247343339383037","enableSyslog":1.00,"syslogServer":"192.168.8.20","syslogPort":514.00}</pre>
+{"useDHCP":0.00,"ipAddress":"192.168.8.147","netmask":"255.255.255.0","gateway":"192.168.8.1","dnsServer":"192.168.8.1","hostname":"1c0031001247343339383037","enableSyslog":1.00,"syslogServer":"192.168.8.20","syslogPort":514.00}
+
+</pre>
 
 8. In your home router, configure a static DHCP lease for the MAC address returned in step 7.  This is now your static IP for your BrewPi
 9. Reboot your BrewPi to bring it up on its new static IP.
