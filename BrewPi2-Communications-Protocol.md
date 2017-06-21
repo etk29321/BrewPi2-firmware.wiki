@@ -34,7 +34,7 @@ With no payload, 'd' will preform a device search and return all attached device
 
 **Format**
 
-    d{"Devices":[DEVICENAME:UPDATES,DEVICENAME:UPDATES,...]}
+    d{"Devices":[{DEVICENAME:UPDATES},{DEVICENAME:UPDATES},...]}
 
 Where
 
@@ -51,7 +51,7 @@ Where
 
 e.g.
 
-    d{"Devices":["Fermenter1":{"Name":"Ferm1", "CorF":"F"},"Ferm1Pump":{"gpioMode":"INPUT"}]}
+    d{"Devices":[{"Fermenter1":{"Name":"Ferm1", "CorF":"F"}},{"Ferm1Pump":{"gpioMode":"INPUT"}}]}
 
 ### c - Connections
 
@@ -59,7 +59,7 @@ With no payload, 'c' will return all existing connections.  The optional JSON pa
 
 **Format**
 
-    c{"Connections":[CMD:CONNECTION,CMD,CONNECTION,...]}
+    c{"Connections":[{CMD:CONNECTION},{CMD,CONNECTION},...]}
 
 Where
 
