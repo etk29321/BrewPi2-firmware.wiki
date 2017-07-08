@@ -14,19 +14,44 @@ Reply:
 
 ## Command Summary
  
-* i - Get IP and MAC addresses
-* d - Perform device search, returns known devices
-* p - List PIDs
-* c - List Connections
+* i - Get or set network configuration
+* d - Perform device search, returns known devices.  Update device attributes
+* p - List or update PIDs
+* c - List or update Connections
 * l - Current status of all temperature sensors and GPIO ports
 * s - Set PID set point
 * t - Toggle GPIO output 
 * w - Write config to EEPROM
 * r - Read config from EEPROM
+* e - Dump EEPROM contents to serial console and syslog
+* ec - Erase EEPROM contents (write all 0xFF's)
 
 ## Command Detail
 
-### i -Get IP and MAC addresses
+### i -Get or set network configuration
+
+With no payload, the i command will return the current in-memory network configuration.  _(Note that this is the in memory configuration, not the active IP or what is stored in EEPROM.  In most cases they will be the same, but not if the configuration has been changed but the BrewPi has not been rebooted or config written to EEPROM.)_
+
+**Example Reply**
+<pre>      {"useDHCP":0.00,"ipAddress":"192.168.8.147","netmask":"255.255.255.0","gateway":"192.168.8.1","dnsServer":"192.168.8.1","hostname":"1c0031001247343339383037","enableSyslog":1.00,"syslogServer":"192.168.8.20","syslogPort":514.00}
+</pre>
+
+**Format**
+_Note that it is expected that all parameters are given when setting the network configuration._
+     i{"useDHCP":DHCP,"ipAddress":IPADDRESS,"netmask":NETMASK,"gateway":GATEWAY_IP,"dnsServer":DNS_SERVER_IP,"ntpserver":NTP_SERVER_NAME","hostname":HOSTNAME,"enableSyslog":SYSLOG,"syslogServer":SYSLOG_SERVER_IP,"syslogPort":SYSLOG_PORT}
+
+Where
+
+* DHCP is a 1 or 0 indicating if the BrewPi should use DHCP or static IP address
+* IPADDRESS is the static IP address to use if DHCP is set to 0
+* NETMASK is the network mask to use if DHCP is set to 0
+* GATEWAY_IP is the IP address of the network gateway router if DHCP is set to 0
+* DNS_SERVER_IP is the IP address of the DNS server to use if DHCP is set to 0
+* NTP_SERVER_NAME is the name of the NTP server to use to set the system time (default is pool.ntp.org)
+* HOSTNAME of the BrewPi.  This will be used as the mDNS hostname and in all syslog messages.  Default is 'brewpi'.
+* SYSLOG is a 1 or 0 indicating if the BrewPi should log messages to a syslog server
+* SYSLOG_SERVER_IP is the IP address of the syslog server that BrewPi will use if SYSLOG is set to 1
+* SYSLOG_PORT is the UDP port that the syslog server is listening on
 
 ### d - Devices
 
