@@ -91,3 +91,5 @@ s{"Fermenter1":68}
 <pre>
 c{"Connections":[{"Add":{"OutputDevice":"Fermenter1Glycol","mode":0,"PID":"Fermenter1"}}]}
 </pre>
+
+8. Type 'w' and press return to store the configuration.
