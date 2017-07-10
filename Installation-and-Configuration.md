@@ -4,8 +4,10 @@
 2. Hook the BrewPi to your laptop and place in DFU mode (https://docs.particle.io/guide/getting-started/modes/photon/#dfu-mode-device-firmware-upgrade-)
 3. Flash the base fireware using dfu-util
 
+<pre>
    dfu-util -d 2b04:d006 -a 0 -s 0x8020000 -D system-part1-0.6.2-photon.bin
    dfu-util -d 2b04:d006 -a 0 -s 0x8060000:leave -D system-part2-0.6.2-photon.bin
+</pre>
 
 # Install BrewPi2 Application Firmware
 
@@ -13,7 +15,9 @@
 2. Hook the BrewPi to your laptop and place in DFU mode (https://docs.particle.io/guide/getting-started/modes/photon/#dfu-mode-device-firmware-upgrade-)
 3. Flash the application fireware using dfu-util
 
+<pre>
     dfu-util -d 0x2B04:0xD006 -a 0 -s 0x80A0000:leave -D brewpi2.dfu
+</pre>
 
 # Configure WiFi
 
